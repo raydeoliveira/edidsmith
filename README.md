@@ -6,6 +6,15 @@ Clean-room EDID 1.4, CTA-861, and DisplayID 2.0/2.1 parser, VESA CVT-RB2 link-bu
 
 Measured release binary (`macOS arm64`, stripped + ad-hoc codesigned): **907,312 bytes (~886 KB)**, **6.3 ms** median `--version` cold start across 20 runs, zero third-party dependencies.
 
+## Try Free Without an External Monitor
+
+```bash
+brew install raydeoliveira/tap/edidsmith
+edidsmith edid inspect --fixture displayid21-5k-tiled --json
+```
+
+Decodes the bundled DisplayID 2.1 5K tiled display fixture and checks CVT-RB2 bandwidth locally with zero display writes.
+
 ## What It Does / What It Does Not Do
 
 | Capability | Status | Notes |
