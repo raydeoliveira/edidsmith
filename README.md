@@ -121,3 +121,5 @@ Run `edidsmith --help` for human usage or `edidsmith --describe` for the JSON ca
 ## License & Security
 
 - Security policy: [SECURITY.md](SECURITY.md)
+
+Documentation, packaging manifests, Dockerfiles, and skill files in this public distribution repository are licensed under the [MIT License](LICENSE). Compiled release binaries, private source code, and hosted Pro/API services remain proprietary under [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).

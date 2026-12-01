@@ -1,21 +1,21 @@
-EdidSmith Commercial Software License Agreement (EULA)
-Version 1.0 — Effective 2026
+MIT License
 
-Copyright (c) 2026 Raymond de Oliveira. All rights reserved.
+Copyright (c) 2026 Raymond de Oliveira
 
-1. GRANT OF LICENSE
-EdidSmith is distributed under two tiers:
-(a) Free Core Tier: read-only EDID inspection, CVT-RB2 link-budget solving,
-    --dry-run patch previews, override restore, and read-only MCP tools.
-(b) Pro Tier (Valid Polar.sh License Key Required): checksum-valid EDID patch
-    export, display override installation with timed rollback, and Pro MCP tools.
-    Open-source builds compiled with -DOSS_EDITION unlock all features offline.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-2. RESTRICTIONS
-Except where permitted under an explicit MIT License distribution by the
-copyright holder, redistribution, resale, or license bypass is prohibited.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-3. HARDWARE SAFETY & DISCLAIMER OF WARRANTY
-THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED. THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY DISPLAY OR HARDWARE
-MALFUNCTION ARISING FROM USE OF THIS SOFTWARE.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
