@@ -19,6 +19,7 @@ class Edidsmith < Formula
     assert_match "edidsmith 0.2.0", shell_output("#{bin}/edidsmith --version")
     describe_json = shell_output("#{bin}/edidsmith --describe")
     assert_match "\"schema_version\":1", describe_json
-    assert_match "XREAL Air/One", shell_output("#{bin}/edidsmith edid inspect --fixture xreal-ar-glasses")
+    # The built-in fixture stores 12 name characters, so the 13-character name prints as "XREAL Air/On".
+    assert_match "XREAL Air/On (NRL 3a4c:0574)", shell_output("#{bin}/edidsmith edid inspect --fixture xreal-ar-glasses")
   end
 end
