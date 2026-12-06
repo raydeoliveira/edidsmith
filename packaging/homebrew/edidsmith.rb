@@ -1,14 +1,14 @@
 class Edidsmith < Formula
-  desc "Clean-room EDID 1.4 / CTA-861 / DisplayID 2.1 parser, CVT-RB2 link-budget solver & MCP server"
+  desc "Parse monitor EDID, CTA-861 and DisplayID and check HDMI bandwidth"
   homepage "https://github.com/raydeoliveira/edidsmith"
-  version "0.1.0"
+  version "0.2.0"
   license :cannot_represent
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
-  url "https://github.com/raydeoliveira/edidsmith/releases/download/v0.1.0/edidsmith-0.1.0-macos-arm64.tar.gz"
-  sha256 "34fc3be0cd948e1428757c37e00f03c75d19dcdb93f5b6f080cc0a6172783b9b"
+  url "https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.0/edidsmith-0.2.0-macos-arm64.tar.gz"
+  sha256 "c4198a027ef8e9c46c1c0f778e0dcb6320d81f1d4aedb31dba2fce43ff4f6270"
 
   def install
     bin.install "edidsmith"
@@ -16,7 +16,7 @@ class Edidsmith < Formula
   end
 
   test do
-    assert_match "edidsmith 0.1.0", shell_output("#{bin}/edidsmith --version")
+    assert_match "edidsmith 0.2.0", shell_output("#{bin}/edidsmith --version")
     describe_json = shell_output("#{bin}/edidsmith --describe")
     assert_match "\"schema_version\":1", describe_json
     assert_match "XREAL Air/One", shell_output("#{bin}/edidsmith edid inspect --fixture xreal-ar-glasses")
