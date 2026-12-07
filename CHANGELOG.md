@@ -2,6 +2,19 @@
 
 All notable changes to EdidSmith are documented in this file.
 
+## [0.2.1] - 2026-12-07
+
+### Added
+- Linux x86_64 build, `edidsmith-0.2.1-linux-x86_64.tar.gz`, compiled on Ubuntu 22.04 with Swift 6.4.3 and the Swift runtime linked in. It needs glibc 2.35 or newer and libcurl 4 (`libcurl4` on Debian and Ubuntu). Before release, `--version` and an MCP `initialize` + `tools/list` run from the archive in `debian:bookworm-slim` as user `nobody`.
+- On Linux, `probe` reads connected displays from `/sys/class/drm` and exits `3` when none is connected. Parsing, `edid patch`, the CVT solver, the quirk catalog and `mcp` behave as on macOS.
+
+### Not available on Linux
+- `edid apply` and `edid restore` write macOS override plists, which Linux does not read. edidsmith does not install an EDID override on Linux; the kernel's `drm.edid_firmware=` parameter can load a patched EDID file.
+
+### Changed
+- Nothing changes on macOS except the version number. `--from-json` checks that `ok` is a JSON boolean (and refuses a boolean in a numeric field) with the same CoreFoundation test on both systems.
+- The test suite builds and runs on Linux: 100 tests (101 on macOS; the IOKit SPI loader test is macOS-only). New fixture cases check that `probe` fails closed (exit `3`) when `/sys/class/drm` is missing or its only connector is disconnected.
+
 ## [0.2.0] - 2026-12-06
 
 ### Changed

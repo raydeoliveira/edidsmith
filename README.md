@@ -2,7 +2,7 @@
 
 > **Product Hub:** [raymonddeoliveira.com/software#edidsmith](https://www.raymonddeoliveira.com/software#edidsmith) · **Releases:** [GitHub Releases](https://github.com/raydeoliveira/edidsmith/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/edidsmith) · **Official MCP Registry:** [io.github.raydeoliveira/edidsmith](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fedidsmith/versions/latest) · **Free Core:** `brew install raydeoliveira/tap/edidsmith` · **Skill:** `npx skills add raydeoliveira/edidsmith`
 
-Clean-room EDID 1.3/1.4, CTA-861, and DisplayID 1.x/2.x parser, VESA CVT 1.2 reduced-blanking v2 link-budget solver, display quirk catalog, and a staged (confirm, then install) display override CLI and stdio MCP server for macOS Apple Silicon and Linux/SteamOS DRM (~1.0 MB stripped macOS `arm64` binary, zero third-party dependencies).
+Clean-room EDID 1.3/1.4, CTA-861, and DisplayID 1.x/2.x parser, VESA CVT 1.2 reduced-blanking v2 link-budget solver, display quirk catalog, and a staged (confirm, then install) display override CLI and stdio MCP server for macOS Apple Silicon (~1.1 MB stripped `arm64` binary, zero third-party dependencies). The Linux `x86_64` build (~60 MB with the Swift runtime; needs glibc 2.35+ and libcurl 4) reads connected displays from DRM sysfs and runs the parser, patcher, solver and MCP server; it does not install overrides.
 
 ## What It Does / What It Does Not Do
 
@@ -13,21 +13,39 @@ Clean-room EDID 1.3/1.4, CTA-861, and DisplayID 1.x/2.x parser, VESA CVT 1.2 red
 | DisplayID 1.x and 2.0/2.1 (`0x70`) | Supported | Dual inner+outer checksums, `payloadLen <= 121`; 2.x blocks `0x20` (OUI as hex), `0x21` (gamma from byte 28), `0x22`, `0x23`, `0x25`, `0x27`, `0x28`, `0x2A` (Type X, 6 + revision bits 6-4 bytes per descriptor); 1.x Type I timings (`0x03`, 10 kHz clock), other 1.x blocks reported as not decoded |
 | VESA CVT 1.2 RB v2 & Link-Budget Solver | Supported | V sync 8, V back porch 6, V front porch = V blank - 14; pixel clock rounded down to `10 kHz` (or `1 kHz` with `--khz1`), `1000/1001` NTSC, 15 HDMI/DP/USB-C link standards, 4:2:2 at 24 bpp on HDMI TMDS, DSC 1.2 8 bpp floor |
 | Safe EDID & DisplayID Patcher | Supported | `full-sbs-1080p`, `full-sbs-1080p-120` (appends a CTA-861 block when the base block is full), `force-rgb444` (EDID 1.4+ digital inputs only), `hdmi-3d-framepack` (merged into an existing HDMI VSDB, CTA revision raised to 3), `inject-vrr`, `inject-displayid-t7`; `--out`/`--plist` refuse to overwrite the input without `--force` |
-| Staged Display Override (confirm, then install) | Supported | Writes `<target>.pending`, installs with `rename(2)` only after `y`; checks the plist's EDID bytes 8-11 and `DisplayVendorID`/`DisplayProductID` against the flags; `lstat` symlink guard; keeps the first snapshot with SHA-256 provenance; byte-for-byte readback |
+| Staged Display Override (confirm, then install) | Supported on macOS | Not on Linux (see [Linux](#linux-x86_64)). Writes `<target>.pending`, installs with `rename(2)` only after `y`; checks the plist's EDID bytes 8-11 and `DisplayVendorID`/`DisplayProductID` against the flags; `lstat` symlink guard; keeps the first snapshot with SHA-256 provenance; byte-for-byte readback |
 | Built-in Quirk DB & Stdio MCP Server | Supported | 6-entry quirk DB, `--from-json -` composability, JSON-RPC 2.0 `mcp` (`2024-11-05`, batches; `probe_displays` returns the `probe --json` document) |
-| Kernel extensions / SIP disabling | Not used | Zero kexts or DriverKit extensions; relies on standard macOS override plists or Linux DRM overrides |
+| Kernel extensions / SIP disabling | Not used | Zero kexts or DriverKit extensions; relies on standard macOS override plists |
 | Automatic WindowServer reload | Not supported | Writing macOS `/Library/Displays/Contents/Resources/Overrides` requires `sudo` and display reconnect/reboot |
 
 ## Install & Uninstall
 
-The Homebrew package runs on Apple Silicon with macOS Sonoma (14) or later. Inspect a bundled DisplayID fixture without connecting a display.
+The Homebrew package installs the macOS build on Apple Silicon with macOS Sonoma (14) or later, and the Linux build on x86_64 Linux with glibc 2.35 or later. Inspect a bundled DisplayID fixture without connecting a display.
 
 ```sh
 brew install raydeoliveira/tap/edidsmith
 edidsmith edid inspect --fixture displayid21-5k-tiled --json
 ```
 
-The release page provides the macOS archive, MCP bundle and SHA-256 checksums. [Version 0.2.0 downloads](https://github.com/raydeoliveira/edidsmith/releases/tag/v0.2.0)
+The release page provides the macOS and Linux archives, the MCP bundle and SHA-256 checksums. [Version 0.2.1 downloads](https://github.com/raydeoliveira/edidsmith/releases/tag/v0.2.1)
+
+### Linux (x86_64)
+
+The Linux build needs glibc 2.35 or later (Ubuntu 22.04+, Debian 12+) and libcurl 4. `probe` reads each connected connector's EDID from `/sys/class/drm` and exits `3` when none is connected; parsing, `edid patch`, the CVT solver, the quirk catalog and `mcp` work as on macOS.
+
+```sh
+sudo apt-get install -y libcurl4   # Debian and Ubuntu
+curl -fLO https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.1/edidsmith-0.2.1-linux-x86_64.tar.gz
+curl -fLO https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.1/SHA256SUMS.txt
+sha256sum --ignore-missing -c SHA256SUMS.txt
+tar -xzf edidsmith-0.2.1-linux-x86_64.tar.gz
+sudo install -m 0755 edidsmith-0.2.1-linux-x86_64/edidsmith /usr/local/bin/edidsmith
+edidsmith probe --json
+```
+
+edidsmith does not install EDID overrides on Linux: `edid apply` and `edid restore` write macOS override plists, which Linux ignores. With Pro, `edid patch --out <name>.bin` writes the patched EDID; the kernel can load such a file from `/lib/firmware/edid/` with the `drm.edid_firmware=<connector>:edid/<name>.bin` boot parameter.
+
+To run the MCP server in a container, build the repository's [Dockerfile](https://github.com/raydeoliveira/edidsmith/blob/main/Dockerfile) with `docker build --platform linux/amd64 -t edidsmith .` and start it with `docker run -i --rm edidsmith`. It runs `edidsmith mcp` as user `nobody` in `debian:bookworm-slim`.
 
 ### Uninstall
 
@@ -45,7 +63,7 @@ The optional license cache and override snapshots are stored in `~/.config/edids
 ```bash
 # 1. Inspect an EDID / DisplayID 2.1 fixture (or live attached display with `probe`)
 edidsmith --version
-# edidsmith 0.2.0 (commercial, arm64)
+# edidsmith 0.2.1 (commercial, arm64)
 
 edidsmith edid inspect --fixture displayid21-5k-tiled
 edidsmith quirks --vendor 3a4c --product 0574
@@ -125,11 +143,12 @@ Run `edidsmith --help` or `edidsmith <command> --help` for human usage (add `--j
 | `1` | Runtime failure, unconfirmed or failed `edid apply` (nothing installed), or stdout closed |
 | `2` | Usage, invalid EDID, bandwidth exceeded, non-TTY without `--yes`, plist/display identity mismatch, an override edidsmith did not install (without `--force`), or `UPSTREAM_ENVELOPE_FAILED` |
 | `3` | External hardware or SPI symbol unavailable |
-| `4` | Permission, symlink (`lstat`), or Linux debugfs denied |
+| `4` | Permission or symlink (`lstat`) denied |
 | `5` | Pro license required or invalid (omitted when built with `-DOSS_EDITION`) |
 | `130` | Interrupted (`SIGINT`/`SIGTERM`/`SIGHUP`/`SIGQUIT`); a staged override is deleted and the current one kept |
 
 ## License & Security
 
-- License: [LICENSE](LICENSE) (Commercial Free Core + Polar.sh Pro; `-DOSS_EDITION` unlocks all features offline)
+- Binaries: [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md) (Commercial Free Core + Polar.sh Pro; the `-DOSS_EDITION` build unlocks all features offline)
+- This repository's documentation, packaging manifests, Dockerfile and skill files: [MIT License](LICENSE)
 - Security policy: [SECURITY.md](SECURITY.md)

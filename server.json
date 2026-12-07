@@ -3,7 +3,7 @@
   "name": "io.github.raydeoliveira/edidsmith",
   "title": "EdidSmith",
   "description": "EDID 1.4/CTA-861/DisplayID 2.1 parser, CVT-RB2 link-budget solver, and safe EDID patcher.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "websiteUrl": "https://github.com/raydeoliveira/edidsmith",
   "repository": {
     "url": "https://github.com/raydeoliveira/edidsmith",
@@ -12,9 +12,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.0/edidsmith-0.2.0-macos-arm64.mcpb",
-      "version": "0.2.0",
-      "fileSha256": "fa5d4e02755cc066860fd79fddf2c514eab4d8242ceaa31c4f0a84c5460e171a",
+      "identifier": "https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.1/edidsmith-0.2.1-macos-arm64.mcpb",
+      "version": "0.2.1",
+      "fileSha256": "7c4da1f67004b39c95a7ed9212c25758631720b8f0073ab2767801d616e7cbb4",
       "transport": {
         "type": "stdio"
       },

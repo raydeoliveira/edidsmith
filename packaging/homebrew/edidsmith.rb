@@ -1,14 +1,21 @@
 class Edidsmith < Formula
   desc "Parse monitor EDID, CTA-861 and DisplayID and check HDMI bandwidth"
   homepage "https://github.com/raydeoliveira/edidsmith"
-  version "0.2.0"
+  version "0.2.1"
   license :cannot_represent
 
-  depends_on arch: :arm64
-  depends_on macos: :sonoma
+  on_macos do
+    depends_on arch: :arm64
+    depends_on macos: :sonoma
+    url "https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.1/edidsmith-0.2.1-macos-arm64.tar.gz"
+    sha256 "2f887a398cf4d60778b516d1137ef4c1f9cf27db049e6ec2addd4f18ed8c968b"
+  end
 
-  url "https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.0/edidsmith-0.2.0-macos-arm64.tar.gz"
-  sha256 "c4198a027ef8e9c46c1c0f778e0dcb6320d81f1d4aedb31dba2fce43ff4f6270"
+  on_linux do
+    depends_on arch: :x86_64
+    url "https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.1/edidsmith-0.2.1-linux-x86_64.tar.gz"
+    sha256 "a1319156ac18b65faaa5c62569ae7eb11e0ca4b2e7dc8e60e53d8c02eff8d874"
+  end
 
   def install
     bin.install "edidsmith"
@@ -16,7 +23,7 @@ class Edidsmith < Formula
   end
 
   test do
-    assert_match "edidsmith 0.2.0", shell_output("#{bin}/edidsmith --version")
+    assert_match "edidsmith 0.2.1", shell_output("#{bin}/edidsmith --version")
     describe_json = shell_output("#{bin}/edidsmith --describe")
     assert_match "\"schema_version\":1", describe_json
     # The built-in fixture stores 12 name characters, so the 13-character name prints as "XREAL Air/On".

@@ -9,6 +9,7 @@
 - **AI-Agent & UNIX Composability**: `--describe`, `--json` (`schema_version: 1`, explicit `null` keys), `--from-json -` fail-closed piping, and stdio JSON-RPC 2.0 `edidsmith mcp` (`2024-11-05`).
 
 ## Install & Pricing
-- Homebrew: `brew install raydeoliveira/tap/edidsmith`
+- Homebrew (macOS arm64, Linux x86_64): `brew install raydeoliveira/tap/edidsmith`
+- Linux x86_64 archive (glibc 2.35+, libcurl 4): `edidsmith-0.2.1-linux-x86_64.tar.gz` on the v0.2.1 release, or the repository `Dockerfile` (`edidsmith mcp` as user `nobody`). On Linux `probe` reads `/sys/class/drm`; `edid apply` and `edid restore` install macOS overrides only.
 - Agent Skill: `SKILL.md` (`skills.sh` compatible) | MCP Manifest: `server.json`
 - Free Core: `probe`, `edid inspect`, `edid budget`, `edid patch --dry-run`, `edid restore`, `quirks`, read-only MCP tools.

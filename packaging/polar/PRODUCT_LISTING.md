@@ -56,5 +56,5 @@ External 3D monitors, AR glasses, and 4K OLED TVs routinely ship with missing `3
 ## Seller Launch Checklist
 1. Create organization `raydeoliveira` on `polar.sh` (or set `EDIDSMITH_POLAR_ORG_ID`).
 2. Create product **EdidSmith Pro** ($29 one-time).
-3. Upload `dist/edidsmith-0.2.0-macos-arm64.tar.gz` and `dist/SHA256SUMS.txt`.
+3. Upload `dist/edidsmith-0.2.1-macos-arm64.tar.gz` and `dist/SHA256SUMS.txt`.
 4. Enable **License Keys** benefit: prefix `EDID`, max `3` activations, no expiration.
