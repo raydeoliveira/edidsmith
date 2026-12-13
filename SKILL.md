@@ -12,7 +12,7 @@ description: >-
 
 ## Install & Discover
 
-The v0.1.0 CLI and MCP bundle run on Apple Silicon with macOS 14 or later. Linux and SteamOS backends are documented in the source project.
+The v0.2.1 CLI and MCP bundle run on Apple Silicon with macOS 14+ (~1.1 MB) and on x86_64 Linux with glibc 2.35+ and libcurl 4 (~60 MB; `probe` reads `/sys/class/drm`, and `edid inspect`, `edid budget`, `edid patch`, `quirks`, `license`, and `mcp` run natively while `edid apply`/`restore` write macOS override plists only). [Release downloads](https://github.com/raydeoliveira/edidsmith/releases/tag/v0.2.1)
 
 ```bash
 brew install raydeoliveira/tap/edidsmith

@@ -1,8 +1,20 @@
 # EdidSmith
 
+[![raydeoliveira/edidsmith MCP server](https://glama.ai/mcp/servers/raydeoliveira/edidsmith/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/edidsmith)
+
 > **Product Hub:** [raymonddeoliveira.com/software#edidsmith](https://www.raymonddeoliveira.com/software#edidsmith) · **Releases:** [GitHub Releases](https://github.com/raydeoliveira/edidsmith/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/edidsmith) · **Official MCP Registry:** [io.github.raydeoliveira/edidsmith](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fedidsmith/versions/latest) · **Free Core:** `brew install raydeoliveira/tap/edidsmith` · **Skill:** `npx skills add raydeoliveira/edidsmith`
 
 Clean-room EDID 1.3/1.4, CTA-861, and DisplayID 1.x/2.x parser, VESA CVT 1.2 reduced-blanking v2 link-budget solver, display quirk catalog, and a staged (confirm, then install) display override CLI and stdio MCP server for macOS Apple Silicon (~1.1 MB stripped `arm64` binary, zero third-party dependencies). The Linux `x86_64` build (~60 MB with the Swift runtime; needs glibc 2.35+ and libcurl 4) reads connected displays from DRM sysfs and runs the parser, patcher, solver and MCP server; it does not install overrides.
+
+## Try in 10 Seconds (Zero Hardware Needed)
+
+```sh
+brew install raydeoliveira/tap/edidsmith
+edidsmith edid inspect --fixture displayid21-5k-tiled --json
+edidsmith edid budget --width 3840 --height 1080 --hz 60 --link usbc-2lane --json
+```
+
+Computes VESA CVT-RB2 pixel clock (`261300 kHz`), link load (`6.271 Gbps`, `48.4%` of `usbc-2lane`), and decoded DisplayID 2.1 blocks offline with zero attached hardware. To keep the examples handy, star [EdidSmith on GitHub](https://github.com/raydeoliveira/edidsmith).
 
 ## What It Does / What It Does Not Do
 
