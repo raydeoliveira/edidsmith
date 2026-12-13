@@ -26,7 +26,7 @@ Computes VESA CVT-RB2 pixel clock (`261300 kHz`), link load (`6.271 Gbps`, `48.4
 | VESA CVT 1.2 RB v2 & Link-Budget Solver | Supported | V sync 8, V back porch 6, V front porch = V blank - 14; pixel clock rounded down to `10 kHz` (or `1 kHz` with `--khz1`), `1000/1001` NTSC, 15 HDMI/DP/USB-C link standards, 4:2:2 at 24 bpp on HDMI TMDS, DSC 1.2 8 bpp floor |
 | Safe EDID & DisplayID Patcher | Supported | `full-sbs-1080p`, `full-sbs-1080p-120` (appends a CTA-861 block when the base block is full), `force-rgb444` (EDID 1.4+ digital inputs only), `hdmi-3d-framepack` (merged into an existing HDMI VSDB, CTA revision raised to 3), `inject-vrr`, `inject-displayid-t7`; `--out`/`--plist` refuse to overwrite the input without `--force` |
 | Staged Display Override (confirm, then install) | Supported on macOS | Not on Linux (see [Linux](#linux-x86_64)). Writes `<target>.pending`, installs with `rename(2)` only after `y`; checks the plist's EDID bytes 8-11 and `DisplayVendorID`/`DisplayProductID` against the flags; `lstat` symlink guard; keeps the first snapshot with SHA-256 provenance; byte-for-byte readback |
-| Built-in Quirk DB & Stdio MCP Server | Supported | 6-entry quirk DB, `--from-json -` composability, JSON-RPC 2.0 `mcp` (`2024-11-05`, batches; `probe_displays` returns the `probe --json` document) |
+| Built-in Quirk DB & Stdio MCP Server | Supported | 6-entry quirk DB, `--from-json -` composability, JSON-RPC 2.0 `mcp` (`2025-03-26`, batches; `probe_displays` returns the `probe --json` document) |
 | Kernel extensions / SIP disabling | Not used | Zero kexts or DriverKit extensions; relies on standard macOS override plists |
 | Automatic WindowServer reload | Not supported | Writing macOS `/Library/Displays/Contents/Resources/Overrides` requires `sudo` and display reconnect/reboot |
 
@@ -39,7 +39,7 @@ brew install raydeoliveira/tap/edidsmith
 edidsmith edid inspect --fixture displayid21-5k-tiled --json
 ```
 
-The release page provides the macOS and Linux archives, the MCP bundle and SHA-256 checksums. [Version 0.2.1 downloads](https://github.com/raydeoliveira/edidsmith/releases/tag/v0.2.1)
+The release page provides the macOS and Linux archives, the MCP bundle and SHA-256 checksums. [Version 0.2.2 downloads](https://github.com/raydeoliveira/edidsmith/releases/tag/v0.2.2)
 
 ### Linux (x86_64)
 
@@ -47,11 +47,11 @@ The Linux build needs glibc 2.35 or later (Ubuntu 22.04+, Debian 12+) and libcur
 
 ```sh
 sudo apt-get install -y libcurl4   # Debian and Ubuntu
-curl -fLO https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.1/edidsmith-0.2.1-linux-x86_64.tar.gz
-curl -fLO https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.1/SHA256SUMS.txt
+curl -fLO https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.2/edidsmith-0.2.2-linux-x86_64.tar.gz
+curl -fLO https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.2/SHA256SUMS.txt
 sha256sum --ignore-missing -c SHA256SUMS.txt
-tar -xzf edidsmith-0.2.1-linux-x86_64.tar.gz
-sudo install -m 0755 edidsmith-0.2.1-linux-x86_64/edidsmith /usr/local/bin/edidsmith
+tar -xzf edidsmith-0.2.2-linux-x86_64.tar.gz
+sudo install -m 0755 edidsmith-0.2.2-linux-x86_64/edidsmith /usr/local/bin/edidsmith
 edidsmith probe --json
 ```
 
@@ -75,7 +75,7 @@ The optional license cache and override snapshots are stored in `~/.config/edids
 ```bash
 # 1. Inspect an EDID / DisplayID 2.1 fixture (or live attached display with `probe`)
 edidsmith --version
-# edidsmith 0.2.1 (commercial, arm64)
+# edidsmith 0.2.2 (commercial, arm64)
 
 edidsmith edid inspect --fixture displayid21-5k-tiled
 edidsmith quirks --vendor 3a4c --product 0574
@@ -131,7 +131,7 @@ edidsmith edid patch --fixture xreal-ar-glasses --preset full-sbs-1080p --dry-ru
   | edidsmith edid budget --from-json - --link hdmi21-frl3 --json
 ```
 
-Start the stdio JSON-RPC 2.0 MCP server (`2024-11-05`):
+Start the stdio JSON-RPC 2.0 MCP server (`2025-03-26`):
 ```bash
 edidsmith mcp
 ```

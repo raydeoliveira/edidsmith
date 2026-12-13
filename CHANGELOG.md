@@ -2,6 +2,11 @@
 
 All notable changes to EdidSmith are documented in this file.
 
+## [0.2.2] - 2026-12-13
+
+### Changed
+- Upgraded `edidsmith mcp` handshake to `protocolVersion: "2025-03-26"`, replaced `anyOf` on `compare_edid.vic` with flat `"minimum": 1, "maximum": 219` (keeping exact runtime 1..127 / 193..219 validation), and enriched `compare_edid`, `patch_edid`, and `lookup_display_quirk` tool descriptions with Free-Core/Pro, return-shape, and error behavior disclosures alongside full MCP `annotations`.
+
 ## [0.2.1] - 2026-12-07
 
 ### Added

@@ -30,7 +30,7 @@ External 3D monitors, AR glasses, and 4K OLED TVs routinely ship with missing `3
   - `inject-displayid-t7` (injects DisplayID `0x22` Type VII 20-byte timings for >655.35 MHz / >4095 px modes)
   - Always preserves Block 1 DisplayID (`0x70`) and base `0xFC`/`0xFD`/`0xFE`/`0xFF` descriptors.
 - **Staged Installer (`edid apply`)**: Validates EDID and DisplayID inner+outer checksums and checks that the plist matches the display IDs, checks paths with `lstat` against symlink traversal, stages the override and installs it only after confirmation, keeps the first snapshot with SHA-256 provenance, and verifies byte-for-byte readback. A timeout, refusal or `SIGINT`/`SIGTERM`/`SIGHUP`/`SIGQUIT` leaves the current override untouched.
-- **Built-in AI Agent MCP Server (`edidsmith mcp`)**: Stdio JSON-RPC 2.0 (`2024-11-05`) + `--from-json -` UNIX pipeline composability.
+- **Built-in AI Agent MCP Server (`edidsmith mcp`)**: Stdio JSON-RPC 2.0 (`2025-03-26`) + `--from-json -` UNIX pipeline composability.
 
 ### Free Core vs. Pro Comparison
 
@@ -56,5 +56,5 @@ External 3D monitors, AR glasses, and 4K OLED TVs routinely ship with missing `3
 ## Seller Launch Checklist
 1. Create organization `raydeoliveira` on `polar.sh` (or set `EDIDSMITH_POLAR_ORG_ID`).
 2. Create product **EdidSmith Pro** ($29 one-time).
-3. Upload `dist/edidsmith-0.2.1-macos-arm64.tar.gz` and `dist/SHA256SUMS.txt`.
+3. Upload `dist/edidsmith-0.2.2-macos-arm64.tar.gz` and `dist/SHA256SUMS.txt`.
 4. Enable **License Keys** benefit: prefix `EDID`, max `3` activations, no expiration.

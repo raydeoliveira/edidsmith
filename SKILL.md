@@ -12,7 +12,7 @@ description: >-
 
 ## Install & Discover
 
-The v0.2.1 CLI and MCP bundle run on Apple Silicon with macOS 14+ (~1.1 MB) and on x86_64 Linux with glibc 2.35+ and libcurl 4 (~60 MB; `probe` reads `/sys/class/drm`, and `edid inspect`, `edid budget`, `edid patch`, `quirks`, `license`, and `mcp` run natively while `edid apply`/`restore` write macOS override plists only). [Release downloads](https://github.com/raydeoliveira/edidsmith/releases/tag/v0.2.1)
+The v0.2.2 CLI and MCP bundle run on Apple Silicon with macOS 14+ (~1.1 MB) and on x86_64 Linux with glibc 2.35+ and libcurl 4 (~60 MB; `probe` reads `/sys/class/drm`, and `edid inspect`, `edid budget`, `edid patch`, `quirks`, `license`, and `mcp` run natively while `edid apply`/`restore` write macOS override plists only). [Release downloads](https://github.com/raydeoliveira/edidsmith/releases/tag/v0.2.2)
 
 ```bash
 brew install raydeoliveira/tap/edidsmith
@@ -58,7 +58,7 @@ edidsmith edid patch --fixture xreal-ar-glasses --preset full-sbs-1080p --dry-ru
 ```
 
 ## Native MCP Mode
-Run `edidsmith mcp` over stdio (JSON-RPC 2.0, `protocolVersion: "2024-11-05"`) to expose `probe_displays` (the same document as `probe --json`), `inspect_edid`, `solve_link_budget`, `patch_edid` (`dry_run: true` default), and `lookup_display_quirk`. Batches (JSON arrays) get one array reply.
+Run `edidsmith mcp` over stdio (JSON-RPC 2.0, `protocolVersion: "2025-03-26"`) to expose `probe_displays` (the same document as `probe --json`), `inspect_edid`, `solve_link_budget`, `patch_edid` (`dry_run: true` default), and `lookup_display_quirk`. Batches (JSON arrays) get one array reply.
 
 The development source checkout also exposes `compare_edid`. Pass raw EDID bytes as `direct_base64` and `through_base64`, plus integer `vic`. Optional `pq: true` checks the static HDR EOTF and `dynamic_hdr` accepts `"hdr10-plus"` or `"dolby-vision"`. Read each capture's status and evidence before attributing a playback issue to a changed advertisement. Use `tools/list` to check availability in an installed build.
 
