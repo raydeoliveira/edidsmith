@@ -124,7 +124,7 @@ brew install raydeoliveira/tap/edidsmith
 edidsmith edid inspect --fixture displayid21-5k-tiled --json
 ```
 
-The release page provides the macOS and Linux archives, the MCP bundle and SHA-256 checksums. [Version 0.2.2 downloads](https://github.com/raydeoliveira/edidsmith/releases/tag/v0.2.2)
+The release page provides the macOS and Linux archives, the MCP bundle and SHA-256 checksums. [Version 0.2.3 downloads](https://github.com/raydeoliveira/edidsmith/releases/tag/v0.2.3)
 
 ### Linux (x86_64)
 
@@ -132,11 +132,11 @@ The Linux build needs glibc 2.35 or later (Ubuntu 22.04+, Debian 12+) and libcur
 
 ```sh
 sudo apt-get install -y libcurl4   # Debian and Ubuntu
-curl -fLO https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.2/edidsmith-0.2.2-linux-x86_64.tar.gz
-curl -fLO https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.2/SHA256SUMS.txt
+curl -fLO https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.3/edidsmith-0.2.3-linux-x86_64.tar.gz
+curl -fLO https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.3/SHA256SUMS.txt
 sha256sum --ignore-missing -c SHA256SUMS.txt
-tar -xzf edidsmith-0.2.2-linux-x86_64.tar.gz
-sudo install -m 0755 edidsmith-0.2.2-linux-x86_64/edidsmith /usr/local/bin/edidsmith
+tar -xzf edidsmith-0.2.3-linux-x86_64.tar.gz
+sudo install -m 0755 edidsmith-0.2.3-linux-x86_64/edidsmith /usr/local/bin/edidsmith
 edidsmith probe --json
 ```
 
@@ -160,7 +160,7 @@ The optional license cache and override snapshots are stored in `~/.config/edids
 ```bash
 # 1. Inspect an EDID / DisplayID 2.1 fixture (or live attached display with `probe`)
 edidsmith --version
-# edidsmith 0.2.2 (commercial, arm64)
+# edidsmith 0.2.3 (commercial, arm64)
 
 edidsmith edid inspect --fixture displayid21-5k-tiled
 edidsmith quirks --vendor 3a4c --product 0574

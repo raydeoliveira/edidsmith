@@ -10,6 +10,6 @@
 
 ## Install & Pricing
 - Homebrew (macOS arm64, Linux x86_64): `brew install raydeoliveira/tap/edidsmith`
-- Linux x86_64 archive (glibc 2.35+, libcurl 4): `edidsmith-0.2.2-linux-x86_64.tar.gz` on the v0.2.2 release, or the repository `Dockerfile` (`edidsmith mcp` as user `nobody`). On Linux `probe` reads `/sys/class/drm`; `edid apply` and `edid restore` install macOS overrides only.
+- Linux x86_64 archive (glibc 2.35+, libcurl 4): `edidsmith-0.2.3-linux-x86_64.tar.gz` on the v0.2.3 release, or the repository `Dockerfile` (`edidsmith mcp` as user `nobody`). On Linux `probe` reads `/sys/class/drm`; `edid apply` and `edid restore` install macOS overrides only.
 - Agent Skill: `SKILL.md` (`skills.sh` compatible) | MCP Manifest: `server.json`
 - Free Core: `probe`, `edid inspect`, `edid budget`, `edid patch --dry-run`, `edid restore`, `quirks`, read-only MCP tools.
