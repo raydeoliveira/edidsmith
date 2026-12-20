@@ -40,11 +40,11 @@ The XREAL sample starts at 1920 × 1080 and 60 Hz. The patch preview plans two 1
 
 The projector preview lists frame packing, top-and-bottom and half side-by-side under `data.changes`. Both successful previews return `checksums_valid: true` and leave both output paths empty. No physical glasses or projector were used for these tests.
 
-The preview is free. [EdidSmith Pro ($29 once)](https://buy.polar.sh/polar_cl_pIMhrQJ83UQ82DxtgU7wU4yRWDOm9KHFbH32k35gjKV) lets you save the patched EDID on macOS and Linux. Only macOS supports installing the override with EdidSmith.
+The preview is free. [EdidSmith Pro ($29 once)](https://buy.polar.sh/polar_cl_pIMhrQJ83UQ82DxtgU7wU4yRWDOm9KHFbH32k35gjKV?utm_source=github&utm_medium=listing&utm_campaign=edidsmith&utm_content=readme&utm_term=en) lets you save the patched EDID on macOS and Linux. Only macOS supports installing the override with EdidSmith.
 
 Have a key? Use the [current GitHub release](https://github.com/raydeoliveira/edidsmith/releases/latest) and supply the key privately through `EDIDSMITH_LICENSE_KEY`. Keep it out of prompts and shared configuration files.
 
-If you need all four tools, the [$49 Spatial bundle](https://buy.polar.sh/polar_cl_KTtCY3iQC4bzjqp93aC6LCog8UZqzZzuDgkAs3BvF74) includes EdidSmith, xrctl, DepthPipe and GlassWeave. The four individual keys cost $106. StereoWeave is sold separately.
+If you need all four tools, the [$49 Spatial bundle](https://buy.polar.sh/polar_cl_KTtCY3iQC4bzjqp93aC6LCog8UZqzZzuDgkAs3BvF74?utm_source=github&utm_medium=listing&utm_campaign=spatial-bundle&utm_content=readme&utm_term=en) includes EdidSmith, xrctl, DepthPipe and GlassWeave. The four individual keys cost $106. StereoWeave is sold separately.
 
 <details>
 <summary>Español · Ancho de banda para gafas 3D</summary>
