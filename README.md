@@ -1,20 +1,99 @@
 # EdidSmith
 
+EdidSmith reads the modes a display advertises and calculates how much bandwidth a video signal needs. Try the free CLI or MCP server on an Apple Silicon Mac or x86_64 Linux. The Linux release needs glibc 2.35 or newer and libcurl 4.
+
 [![raydeoliveira/edidsmith MCP server](https://glama.ai/mcp/servers/raydeoliveira/edidsmith/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/edidsmith)
 
 > **Product Hub:** [raymonddeoliveira.com/software#edidsmith](https://www.raymonddeoliveira.com/software#edidsmith) · **Releases:** [GitHub Releases](https://github.com/raydeoliveira/edidsmith/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/edidsmith) · **Official MCP Registry:** [io.github.raydeoliveira/edidsmith](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fedidsmith/versions/latest) · **Free Core:** `brew install raydeoliveira/tap/edidsmith` · **Skill:** `npx skills add raydeoliveira/edidsmith`
 
-Clean-room EDID 1.3/1.4, CTA-861, and DisplayID 1.x/2.x parser, VESA CVT 1.2 reduced-blanking v2 link-budget solver, display quirk catalog, and a staged (confirm, then install) display override CLI and stdio MCP server for macOS Apple Silicon (~1.1 MB stripped `arm64` binary, zero third-party dependencies). The Linux `x86_64` build (~60 MB with the Swift runtime; needs glibc 2.35+ and libcurl 4) reads connected displays from DRM sysfs and runs the parser, patcher, solver and MCP server; it does not install overrides.
+## Check USB-C bandwidth for 3D glasses
 
-## Try in 10 Seconds (Zero Hardware Needed)
+A 1920 × 1080 Half SBS frame squeezes both views into one picture. If your player expands it to Full SBS before sending it to the glasses, the cable carries **3840 × 1080**. Use the size of the signal leaving the computer.
 
 ```sh
 brew install raydeoliveira/tap/edidsmith
-edidsmith edid inspect --fixture displayid21-5k-tiled --json
-edidsmith edid budget --width 3840 --height 1080 --hz 60 --link usbc-2lane --json
+edidsmith edid budget --width 3840 --height 1080 --hz 120 --link usbc-2lane --bpc 8 --json
 ```
 
-Computes VESA CVT-RB2 pixel clock (`261300 kHz`), link load (`6.271 Gbps`, `48.4%` of `usbc-2lane`), and decoded DisplayID 2.1 blocks offline with zero attached hardware. To keep the examples handy, star [EdidSmith on GitHub](https://github.com/raydeoliveira/edidsmith).
+At 8 bits per color channel, this signal takes 99.7% of the modeled two-lane link. Change `--bpc 8` to `--bpc 10` and the same frame needs 16.144 Gbps. Check **`data.fits`** even when the command exits 0. A successful calculation can return `false`.
+
+| Signal at 120 Hz | Bits per channel | USB-C HBR3 lanes | Required / available (Gbps) | `data.fits` |
+|---|---:|---:|---:|---|
+| Half SBS · 1920 × 1080 | 8 | 2 | 6.589 / 12.96 | true |
+| Full SBS · 3840 × 1080 | 8 | 2 | 12.915 / 12.96 | true |
+| Full SBS · 3840 × 1080 | 10 | 2 | 16.144 / 12.96 | false |
+| Full SBS · 3840 × 1080 | 10 | 4 | 16.144 / 25.92 | true |
+
+These CVT-RB2 calculations assume uncompressed 4:4:4 color. Switching to `--link usbc-4lane` changes the calculation. It cannot change the link your dock negotiated or establish which modes your glasses support.
+
+### Preview the EDID for glasses or a projector
+
+These built-in samples work offline. They leave your display settings alone.
+
+```sh
+edidsmith edid inspect --fixture xreal-ar-glasses
+edidsmith edid patch --fixture xreal-ar-glasses --preset full-sbs-1080p-120 --link usbc-2lane --dry-run --json
+edidsmith edid patch --fixture projector-hdmi-3d --preset hdmi-3d-framepack --dry-run --json
+```
+
+The XREAL sample starts at 1920 × 1080 and 60 Hz. The patch preview plans two 1920 × 1080 views at 120 Hz. Try adding `--bpc 10` to that preview. It exits 2 with `BANDWIDTH_EXCEEDED`.
+
+The projector preview lists frame packing, top-and-bottom and half side-by-side under `data.changes`. Both successful previews return `checksums_valid: true` and leave both output paths empty. Export and installation require Pro. No physical glasses or projector were used for these tests.
+
+<details>
+<summary>Español · Ancho de banda para gafas 3D</summary>
+
+Para unas gafas 3D en modo `Full SBS`, calcula el ancho de banda de la imagen completa. A 120 Hz y 8 bits por canal, 3840 × 1080 ocupa el 99,7 % del enlace simulado. Con 10 bits supera el límite. Comprueba `data.fits`.
+
+```sh
+edidsmith edid budget --width 3840 --height 1080 --hz 120 --link usbc-2lane --bpc 8 --json
+```
+
+</details>
+
+<details>
+<summary>Português do Brasil · Largura de banda para óculos 3D</summary>
+
+Para óculos 3D no modo `Full SBS`, calcule a largura de banda do quadro inteiro. A 120 Hz e 8 bits por canal, 3840 × 1080 usa 99,7% da capacidade simulada. Com 10 bits, o sinal ultrapassa o limite. Confira `data.fits`.
+
+```sh
+edidsmith edid budget --width 3840 --height 1080 --hz 120 --link usbc-2lane --bpc 8 --json
+```
+
+</details>
+
+<details>
+<summary>Français · Débit pour les lunettes 3D</summary>
+
+Pour des lunettes 3D en mode `Full SBS`, calculez le débit des deux vues réunies. À 120 Hz avec 8 bits par composante, 3840 × 1080 utilise 99,7 % du débit disponible dans ce modèle. À 10 bits, le signal dépasse la limite. Vérifiez `data.fits`.
+
+```sh
+edidsmith edid budget --width 3840 --height 1080 --hz 120 --link usbc-2lane --bpc 8 --json
+```
+
+</details>
+
+<details>
+<summary>العربية · عرض النطاق المطلوب لنظارات ثلاثية الأبعاد</summary>
+
+لحساب عرض النطاق المطلوب لنظارات ثلاثية الأبعاد في وضع `Full SBS`، استخدم عرض الصورتين معًا. عند 120 هرتز و8 بت لكل قناة، تستهلك الصورة بدقة 3840 × 1080 نحو 99.7٪ من سعة الوصلة في هذا النموذج. عند 10 بت تتجاوز السعة. تحقّق من `data.fits`.
+
+```sh
+edidsmith edid budget --width 3840 --height 1080 --hz 120 --link usbc-2lane --bpc 8 --json
+```
+
+</details>
+
+<details>
+<summary>简体中文 · 计算 3D 眼镜所需的带宽</summary>
+
+使用 `Full SBS` 模式的 3D 眼镜时，请按左右两幅画面的总宽度计算带宽。以 3840 × 1080、120 Hz 为例，每个颜色通道 8 位时，带宽占用率为 99.7%。改成 10 位就会超过此模型的上限。请查看 `data.fits`。
+
+```sh
+edidsmith edid budget --width 3840 --height 1080 --hz 120 --link usbc-2lane --bpc 8 --json
+```
+
+</details>
 
 ## What It Does / What It Does Not Do
 
@@ -153,7 +232,7 @@ Run `edidsmith --help` or `edidsmith <command> --help` for human usage (add `--j
 |---|---|
 | `0` | Success |
 | `1` | Runtime failure, unconfirmed or failed `edid apply` (nothing installed), or stdout closed |
-| `2` | Usage, invalid EDID, bandwidth exceeded, non-TTY without `--yes`, plist/display identity mismatch, an override edidsmith did not install (without `--force`), or `UPSTREAM_ENVELOPE_FAILED` |
+| `2` | Usage, invalid EDID, patch exceeds bandwidth, non-TTY without `--yes`, plist/display identity mismatch, an override edidsmith did not install (without `--force`), or `UPSTREAM_ENVELOPE_FAILED` |
 | `3` | External hardware or SPI symbol unavailable |
 | `4` | Permission or symlink (`lstat`) denied |
 | `5` | Pro license required or invalid (omitted when built with `-DOSS_EDITION`) |
