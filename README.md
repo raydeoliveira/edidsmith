@@ -2,6 +2,8 @@
 
 EdidSmith reads the modes a display advertises and calculates how much bandwidth a video signal needs. Try the free CLI or MCP server on an Apple Silicon Mac or x86_64 Linux. The Linux release needs glibc 2.35 or newer and libcurl 4.
 
+Prefer a window? [EdidSmith for Mac](#edidsmith-for-mac) is a free app that reads an EDID and checks a signal against the cable.
+
 [![raydeoliveira/edidsmith MCP server](https://glama.ai/mcp/servers/raydeoliveira/edidsmith/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/edidsmith)
 
 > **Product Hub:** [raymonddeoliveira.com/software#edidsmith](https://www.raymonddeoliveira.com/software#edidsmith) · **Releases:** [GitHub Releases](https://github.com/raydeoliveira/edidsmith/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/edidsmith) · **Official MCP Registry:** [io.github.raydeoliveira/edidsmith](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fedidsmith/versions/latest) · **Free Core:** `brew install raydeoliveira/tap/edidsmith` · **Skill:** `npx skills add raydeoliveira/edidsmith`
@@ -100,6 +102,20 @@ edidsmith edid budget --width 3840 --height 1080 --hz 120 --link usbc-2lane --bp
 ```
 
 </details>
+
+## EdidSmith for Mac
+
+EdidSmith for Mac reads the EDID from a connected display or a saved file and lists the timings and limits it reports. Pick a resolution, refresh rate, color depth and connection to see whether the signal fits the cable. You can also preview a DisplayID patch. The app is free and never changes your display settings. Saving a patch takes the command-line tool and a Pro key.
+
+[Download EdidSmith for Mac 0.2.3](https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.3/EdidSmith-macOS-arm64.zip) (1.5 MB). It needs an Apple Silicon Mac with macOS 14 or later. The interface comes in English, Spanish, Brazilian Portuguese, French, Japanese, Simplified Chinese and Arabic. We've tested the app with sample EDIDs, not with a connected 3D display.
+
+macOS blocks the first launch because the app is not notarized by Apple. Check the ZIP before you extract it. The result should be `7622d7c8cb0a97077fc30af66dad2112bd449944a7a421081dcca42eaa12caa8`.
+
+```sh
+shasum -a 256 EdidSmith-macOS-arm64.zip
+```
+
+Open the app once, then choose **Open Anyway** under **System Settings → Privacy & Security**.
 
 ## What It Does / What It Does Not Do
 
@@ -241,11 +257,11 @@ Run `edidsmith --help` or `edidsmith <command> --help` for human usage (add `--j
 | `2` | Usage, invalid EDID, patch exceeds bandwidth, non-TTY without `--yes`, plist/display identity mismatch, an override edidsmith did not install (without `--force`), or `UPSTREAM_ENVELOPE_FAILED` |
 | `3` | External hardware or SPI symbol unavailable |
 | `4` | Permission or symlink (`lstat`) denied |
-| `5` | Pro license required or invalid (omitted when built with `-DOSS_EDITION`) |
+| `5` | Pro license required or invalid |
 | `130` | Interrupted (`SIGINT`/`SIGTERM`/`SIGHUP`/`SIGQUIT`); a staged override is deleted and the current one kept |
 
 ## License & Security
 
-- Binaries: [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md) (Commercial Free Core + Polar.sh Pro; the `-DOSS_EDITION` build unlocks all features offline)
+- Binaries: [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md) (free core and Polar.sh Pro)
 - This repository's documentation, packaging manifests, Dockerfile and skill files: [MIT License](LICENSE)
 - Security policy: [SECURITY.md](SECURITY.md)
