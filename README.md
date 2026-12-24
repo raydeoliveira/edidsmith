@@ -109,7 +109,9 @@ EdidSmith for Mac reads the EDID from a connected display or a saved file and li
 
 [Download EdidSmith for Mac 0.2.3](https://github.com/raydeoliveira/edidsmith/releases/download/v0.2.3/EdidSmith-macOS-arm64.zip) (1.5 MB). It needs an Apple Silicon Mac with macOS 14 or later. The interface comes in English, Spanish, Brazilian Portuguese, French, Japanese, Simplified Chinese and Arabic. We've tested the app with sample EDIDs, not with a connected 3D display.
 
-macOS blocks the first launch because the app is not notarized by Apple. Check the ZIP before you extract it. The result should be `7622d7c8cb0a97077fc30af66dad2112bd449944a7a421081dcca42eaa12caa8`.
+Homebrew users can run `brew install --cask raydeoliveira/tap/edidsmith-app` instead.
+
+macOS blocks the first launch because the app is not notarized by Apple. If you downloaded the ZIP, check it before you extract it. The result should be `7622d7c8cb0a97077fc30af66dad2112bd449944a7a421081dcca42eaa12caa8`.
 
 ```sh
 shasum -a 256 EdidSmith-macOS-arm64.zip
