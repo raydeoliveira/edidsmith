@@ -2,6 +2,14 @@
 
 All notable changes to EdidSmith are documented in this file.
 
+## EdidSmith for Mac 0.2.3 - 2026-12-23
+
+The first public build of the app. It reads a connected display or a saved EDID, checks a signal against a cable and previews DisplayID patches. It never changes display settings.
+
+## [0.2.3] - 2026-12-20
+
+- The command checks that your Polar key belongs to EdidSmith before it asks for a device seat. The free commands still work without a key.
+
 ## [0.2.2] - 2026-12-13
 
 ### Changed
